@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Lint
+  # Update this job once the stack is finalized (PET-3)
+  # ─────────────────────────────────────────────────────────────────────────────
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO(PET-3): replace with stack-specific lint step
+      # Example for Node.js:
+      #   - uses: actions/setup-node@v4
+      #     with: { node-version: '20' }
+      #   - run: npm ci
+      #   - run: npm run lint
+      - name: Placeholder lint
+        run: echo "Lint step — update after stack is decided in PET-3"
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Test
+  # ─────────────────────────────────────────────────────────────────────────────
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO(PET-3): replace with stack-specific test step
+      # Example for Node.js:
+      #   - uses: actions/setup-node@v4
+      #     with: { node-version: '20' }
+      #   - run: npm ci
+      #   - run: npm test
+      - name: Placeholder test
+        run: echo "Test step — update after stack is decided in PET-3"
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Build
+  # ─────────────────────────────────────────────────────────────────────────────
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO(PET-3): replace with stack-specific build step
+      - name: Placeholder build
+        run: echo "Build step — update after stack is decided in PET-3"
